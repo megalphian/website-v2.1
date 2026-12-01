@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+/* Design tokens — dark first, light via prefers-color-scheme */
+:root {
+  --bg: #07090c;
+  --surface: #0e1217;
+  --border: #1c232c;
+  --fg: #e7ecf2;
+  --muted: #8a97a6;
+  --accent: #3ee6d0; /* AI predictions */
+  --accent-2: #ffb547; /* AR tags */
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f6f7f9;
+    --surface: #ffffff;
+    --border: #e0e4ea;
+    --fg: #10151b;
+    --muted: #556270;
+    --accent: #0b9c8a;
+    --accent-2: #c77700;
+    color-scheme: light;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+}
+
+html {
+  background: var(--bg);
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background: var(--bg);
+  min-height: 100dvh;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+/* Inline text links: no buttons, just underlined text */
+.text-link {
+  color: var(--fg);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition:
+    color 0.2s,
+    text-decoration-color 0.2s;
+}
+.text-link:hover,
+.text-link:focus-visible {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* AR detection tags rendered over the 3D hero */
+.ar-tag {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 2px 7px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  line-height: 1.5;
+  white-space: nowrap;
+  color: var(--accent-2);
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-2) 70%, transparent);
+  border-radius: 3px;
+  backdrop-filter: blur(4px);
+  transition: none;
+}
+.ar-tag__label {
+  text-transform: lowercase;
+  letter-spacing: 0.02em;
+}
+.ar-tag__conf {
+  color: var(--fg);
+  opacity: 0.8;
+}

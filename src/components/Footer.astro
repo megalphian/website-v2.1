@@ -1,0 +1,26 @@
+---
+import { SITE } from "../site";
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-border/60">
+  <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
+    <p>
+      © {year} {SITE.name}
+    </p>
+    <p class="flex flex-wrap gap-x-4 gap-y-1">
+      <a class="text-link text-muted" href={`mailto:${SITE.email}`}>
+        email
+      </a>
+      <a class="text-link text-muted" href={SITE.links.scholar}>
+        scholar
+      </a>
+      <a class="text-link text-muted" href={SITE.links.github}>
+        github
+      </a>
+      <a class="text-link text-muted" href={SITE.links.linkedin}>
+        linkedin
+      </a>
+    </p>
+  </div>
+</footer>

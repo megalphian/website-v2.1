@@ -1,0 +1,88 @@
+---
+import { ClientRouter } from "astro:transitions";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/jetbrains-mono";
+import "../styles/global.css";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+import { SITE } from "../site";
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Hide the footer (e.g. full-bleed hero pages) */
+  bare?: boolean;
+}
+
+const { title, description = SITE.description, bare = false } = Astro.props;
+const fullTitle = title ? `${title} · ${SITE.name}` : SITE.title;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL("/img/megnath_pic.jpeg", Astro.site);
+
+const personLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: SITE.name,
+  url: Astro.site?.toString(),
+  jobTitle: "Postdoctoral Fellow",
+  affiliation: { "@type": "Organization", name: "University of Waterloo" },
+  sameAs: Object.values(SITE.links),
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#07090c" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json" set:html={JSON.stringify(personLd)} />
+    <ClientRouter />
+  </head>
+  <body class="flex min-h-dvh flex-col font-sans">
+    <Nav />
+    <main class="flex-1">
+      <slot />
+    </main>
+    {!bare && <Footer />}
+
+    <script>
+      import { animate } from "motion/mini";
+      import { inView } from "motion";
+
+      // Fade/slide elements marked data-reveal in as they enter the viewport.
+      function setupReveal() {
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        const els = document.querySelectorAll<HTMLElement>("[data-reveal]");
+        els.forEach((el) => {
+          el.style.opacity = "0";
+          el.style.transform = "translateY(12px)";
+        });
+        inView(
+          "[data-reveal]",
+          (el) => {
+            const delay = Number((el as HTMLElement).dataset.reveal) || 0;
+            animate(
+              el,
+              { opacity: 1, transform: "translateY(0px)" },
+              { duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] },
+            );
+          },
+          { amount: 0.15 },
+        );
+      }
+      document.addEventListener("astro:page-load", setupReveal);
+    </script>
+  </body>
+</html>

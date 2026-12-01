@@ -1,0 +1,20 @@
+---
+// Old /blog URLs now live at blog.megnath.com
+import { SITE } from "../site";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Blog · Megnath Ramesh</title>
+    <meta http-equiv="refresh" content={`0; url=${SITE.blog}`} />
+    <link rel="canonical" href={SITE.blog} />
+    <meta name="robots" content="noindex" />
+  </head>
+  <body>
+    <p>
+      The blog has moved to <a href={SITE.blog}>{SITE.blog}</a>.
+    </p>
+  </body>
+</html>

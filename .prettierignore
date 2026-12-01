@@ -1,4 +1,5 @@
-**/*.min.css
-**/*.min.js
-assets/css/main.scss
-assets/plotly/demo.html
+dist
+node_modules
+.astro
+package-lock.json
+public
